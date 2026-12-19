@@ -228,6 +228,8 @@ class BluetoothAudioSession {
     bool low_latency_allowed_ = true;
     // saving those steaming state based on the session_type
     bool is_streaming_ = false;
+    const int fmq_write_timeout_ms_;
+    const int fmq_read_timeout_ms_;
 
     // saving those registered bluetooth_audio's callbacks
     std::unordered_map<uint16_t, std::shared_ptr<struct PortStatusCallbacks>> observers_;
@@ -237,6 +239,10 @@ class BluetoothAudioSession {
     // invoking the registered session_changed_cb_
     void ReportSessionStatus();
     bool IsSessionReadyInternal();
+    static inline bool IsHfpSoftwareSession(const SessionType& session_type) {
+        return session_type == SessionType::HFP_SOFTWARE_ENCODING_DATAPATH ||
+               session_type == SessionType::HFP_SOFTWARE_DECODING_DATAPATH;
+    }
 
     static inline std::atomic<bool> is_aidl_checked = false;
     static inline std::atomic<bool> is_aidl_available = false;
